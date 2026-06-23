@@ -1,0 +1,71 @@
+/* Centrado total del contenido */
+.home-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centra horizontalmente */
+  text-align: center;  /* Centra el texto */
+  padding: 0 20px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.logo {
+  width: 160px;
+  height: auto;
+  margin: 40px 0;
+}
+
+h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--muted-text); /* Un gris oscuro para que sea más suave a la vista */
+  margin-bottom: 50px;
+  line-height: 1.4;
+  max-width: 260px; /* Esto hace que el texto se vea como un bloque centrado */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.button-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.btn {
+  width: 240px;
+  padding: 14px;
+  border-radius: 30px; /* Bordes bien redondeados como en tu imagen */
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.2s;
+  border: 2px solid var(--border-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn.registro { 
+  background: var(--button-bg); 
+  color: var(--button-text); 
+}
+
+.btn.login { 
+  background: var(--surface-bg); 
+  color: var(--text-color); 
+}
+
+/* Efecto al pasar el ratón */
+.btn:hover {
+  opacity: 0.8;
+  transform: translateY(-2px); /* Un pequeño salto hacia arriba */
+}

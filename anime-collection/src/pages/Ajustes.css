@@ -1,0 +1,151 @@
+/* Contenedor principal que fuerza el diseño vertical */
+.ajustes-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  width: 100%;
+  background: var(--card-bg);
+  color: var(--text-color);
+}
+
+/* Área de contenido que empuja los iconos al fondo */
+.ajustes-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  padding-bottom: 140px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.ajustes-card {
+  background-color: var(--surface-bg);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-top: 20px;
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.ajustes-card label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.input-field {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 25px;
+  border: 1.5px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  margin-bottom: 4px;
+}
+
+.registro-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.ajustes-message {
+  margin-top: 12px;
+  color: #c0392b;
+  font-size: 0.95rem;
+}
+
+.ajuste-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ajustes-card:has(.switch) {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.info-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: var(--muted-text);
+}
+
+.icons-container {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 0;
+  border-top: 2px solid var(--border-color);
+  background-color: var(--card-bg);
+}
+
+.switch { 
+  position: relative; 
+  display: inline-block; 
+  width: 50px; 
+  height: 24px; 
+}
+
+.switch input { 
+  opacity: 0; 
+  width: 0; 
+  height: 0; 
+}
+
+.slider { 
+  position: absolute; 
+  cursor: pointer; 
+  top: 0; 
+  left: 0; 
+  right: 0; 
+  bottom: 0; 
+  background-color: #ccc; 
+  transition: .4s; 
+  border-radius: 24px; 
+}
+
+.slider:before { 
+  position: absolute; 
+  content: ""; 
+  height: 16px; 
+  width: 16px; 
+  left: 4px; 
+  bottom: 4px; 
+  background-color: white; 
+  transition: .4s; 
+  border-radius: 50%; 
+}
+
+input:checked + .slider { 
+  background-color: #ff6b6b; 
+}
+
+input:checked + .slider:before { 
+  transform: translateX(26px); 
+}

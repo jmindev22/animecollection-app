@@ -1,0 +1,280 @@
+/* Contenedor principal para evitar que se salga del marco del móvil */
+.misanime-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  width: 100%;
+  background: var(--card-bg);
+  color: var(--text-color);
+  position: relative;
+}
+
+.misanime-fixed-header {
+  flex-shrink: 0;
+  padding: 10px 15px;
+  background: var(--surface-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.misanime-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.home-btn { width: 24px; cursor: pointer; }
+
+/* Filtros y Orden */
+.controls-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto; /* Scroll horizontal para los botones */
+  padding-bottom: 8px;
+  scrollbar-width: none; /* Oculta scroll en Firefox */
+}
+
+.filter-bar::-webkit-scrollbar { display: none; }
+
+.filter-bar button {
+  padding: 5px 12px;
+  border-radius: 15px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-bg);
+  color: var(--text-color);
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.filter-bar button.active {
+  background: var(--text-color);
+  color: var(--button-text);
+}
+
+.sort-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+.sort-select {
+  flex: 1;
+  padding: 3px;
+  border-radius: 5px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-bg);
+  color: var(--text-color);
+}
+
+/* ÁREA DE SCROLL - IMPORTANTE */
+.misanime-scroll-area {
+  flex: 1;
+  overflow-y: auto; /* Forzamos el scroll vertical */
+  padding: 10px 15px 140px 15px; /* Mucho padding abajo para que el último no se tape */
+  -webkit-overflow-scrolling: touch;
+}
+
+.anime-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.anime-mini-img {
+  width: 50px;
+  height: 75px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.anime-row-info { flex: 1; }
+.anime-row-info h3 { 
+  font-size: 0.85rem; 
+  margin: 0 0 5px 0; 
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+  color: var(--text-color);
+}
+.anime-row-selectors { display: flex; gap: 5px; }
+.select-status {
+  padding: 1px;
+  font-size: 0.55rem;
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-bg);
+  color: var(--text-color);
+  max-width: 70px;
+}
+
+.select-score {
+  padding: 1px;
+  font-size: 0.55rem;
+  border-radius: 3px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-bg);
+  color: var(--text-color);
+  max-width: 50px;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.star-btn { 
+  background: none; 
+  border: none; 
+  padding: 0; 
+}
+
+.star-btn svg { 
+  fill: none; 
+  stroke: #bbb; 
+  stroke-width: 2px; 
+}
+
+.star-btn.is-fav svg { 
+  fill: #ffcc00; 
+  stroke: #e6b800; 
+}
+
+.delete-icon-btn { background: none; border: none; font-size: 1rem; opacity: 0.3; }
+
+.icons-container {
+  position: sticky;
+  bottom: 0;
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 0;
+  border-top: 2px solid var(--border-color);
+  background-color: var(--card-bg);
+  z-index: 10;
+}
+
+.icons-container img {
+  width: 30px;
+  opacity: 0.6;
+}
+
+.icons-container img:hover {
+  opacity: 1;
+}
+
+.eliminar-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eliminar-modal {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 30px 25px;
+  width: 80%;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--border-color);
+}
+
+.eliminar-modal h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-color);
+}
+
+.eliminar-modal p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted-text);
+  text-align: center;
+}
+
+.eliminar-modal-botones {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.eliminar-cancelar {
+  flex: 1;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  background: var(--surface-bg);
+  color: var(--text-color);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.eliminar-confirmar {
+  flex: 1;
+  padding: 12px;
+  border-radius: 25px;
+  border: none;
+  background: #ff6b6b;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.capitulo-counter {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.capitulo-counter button {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--surface-bg);
+  color: var(--text-color);
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.capitulo-counter input {
+  width: 42px;
+  min-width: 42px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 2px 0;
+  font-size: 0.65rem;
+  background: var(--surface-bg);
+  color: var(--text-color);
+}

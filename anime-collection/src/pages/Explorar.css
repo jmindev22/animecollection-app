@@ -1,0 +1,222 @@
+/* ===== CONTENEDORES PRINCIPALES ===== */
+.explorar-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  width: 100%;
+  background: var(--card-bg);
+  color: var(--text-color);
+}
+
+/* Contenedor principal con overflow para scroll vertical */
+.explorar-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding-bottom: 20px;
+  width: 100%;
+}
+
+/* ===== ENCABEZADO ===== */
+.explorar-header {
+  padding: 20px 20px 10px;
+}
+
+.explorar-header h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.explorar-header p {
+  margin: 0;
+  color: var(--muted-text);
+  font-size: 0.95rem;
+}
+
+/* ===== CONTROLES (Filtros y ordenamiento) ===== */
+.explorar-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 0 20px 20px;
+}
+
+/* Grupo individual de control */
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Selector de años (compacto para no salirse de pantalla) */
+.year-select {
+  width: 100%;
+  max-width: 140px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-bg);
+  color: var(--text-color);
+  font-size: 0.95rem;
+}
+
+/* Contenedor de botones con wrap */
+.control-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Estilo base de botones de control */
+.control-btn {
+  border: 1px solid var(--border-color);
+  background: var(--surface-bg);
+  color: var(--text-color);
+  padding: 10px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Estados hover y active */
+.control-btn:hover,
+.control-btn.active {
+  background: var(--button-bg);
+  color: var(--button-text);
+  border-color: transparent;
+}
+
+/* ===== INDICADORES DE ESTADO ===== */
+.status-text {
+  padding: 0 20px;
+  color: var(--muted-text);
+}
+
+.error-text {
+  color: var(--danger-text, #ff6b6b);
+}
+
+/* ===== LISTA DE ANIMES ===== */
+.anime-list {
+  padding: 0 20px 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+/* Tarjeta individual de anime */
+.anime-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  background: var(--surface-bg);
+  align-items: center;
+  min-width: 0;
+}
+
+/* Imagen del anime */
+.anime-img {
+  width: 60px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+/* Contenedor de detalles del anime */
+.anime-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.anime-details h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Puntuación y metadatos */
+.score,
+.anime-meta {
+  margin: 0;
+  color: var(--muted-text);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== BOTÓN DE AÑADIR (Circular) ===== */
+.add-anime-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.add-anime-btn:hover {
+  transform: scale(1.1);
+  background: var(--button-hover-bg, var(--button-bg));
+}
+
+/* Estado "añadido" (verde con tick) */
+.add-anime-btn.added {
+  background: #43e97b;
+  border-color: #43e97b;
+  color: white;
+  cursor: default;
+}
+
+.add-anime-btn.added:hover {
+  transform: scale(1);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 620px) {
+  .anime-item {
+    flex-direction: row;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .anime-img {
+    width: 50px;
+    height: 75px;
+  }
+
+  .anime-details h3 {
+    font-size: 0.9rem;
+  }
+
+  .score,
+  .anime-meta {
+    font-size: 0.75rem;
+  }
+
+  .add-anime-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+}

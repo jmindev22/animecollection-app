@@ -1,0 +1,12 @@
+{
+  "appId": "com.juanma.AnimeCollection",
+  "appName": "AnimeCollection",
+  "webDir": "dist",
+  "server": {
+    "cleartext": true,
+    "allowNavigation": ["192.168.56.1"]
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
