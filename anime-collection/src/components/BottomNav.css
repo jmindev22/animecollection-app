@@ -1,0 +1,32 @@
+.bottom-nav {
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 15px 0;
+  border-top: 2px solid var(--border-color);
+  background-color: var(--card-bg);
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.bottom-nav img {
+  width: 28px;
+  height: 28px;
+  display: block;
+  object-fit: contain;
+  opacity: 0.6;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.bottom-nav img:hover {
+  opacity: 0.8;
+}
+
+.bottom-nav img.active-icon {
+  opacity: 1;
+  transform: scale(1.1);
+}
